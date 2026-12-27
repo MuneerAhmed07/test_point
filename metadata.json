@@ -1,0 +1,6 @@
+{
+  "name": "PrepMaster MCQ Studio",
+  "description": "A clean, fully static MCQ practice and exam web application that dynamically renders question banks from PrepMaster JSON files with sidebar pagination, explanations, and score summaries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
