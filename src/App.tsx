@@ -124,9 +124,14 @@ export default function App() {
     setLoading(true);
     setLoadError(null);
     try {
-      const response = await fetch(DEFAULT_DATASET_URL, { cache: 'no-store' });
+      const resolvedUrl = new URL(DEFAULT_DATASET_URL, document.baseURI).toString();
+      const response = await fetch(resolvedUrl, { cache: 'no-store' });
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+        throw new Error(`HTTP ${response.status} loading ${DEFAULT_DATASET_URL}`);
+      }
+      const contentType = response.headers.get('content-type') ?? '';
+      if (contentType.includes('text/html')) {
+        throw new Error('Server returned HTML instead of prepmaster-backup.json');
       }
       const json: unknown = await response.json();
       const result = parseAndNormalizeDataset(json, 'prepmaster-backup.json');
